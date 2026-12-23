@@ -21,7 +21,7 @@ This repository holds the downloads and the issue tracker. Polaris's source code
 - **You approve what Claude does.** When Claude wants to run a command, create or edit a file, or open a web page, an approval sheet shows exactly what it will do:
   - **Allow once**
   - **Always (this chat)**: allowed until you start a new chat
-  - **Always (forever)**: never asks again for that kind of action. Remove these any time under **Allowed**.
+  - **Always (forever)**: never asks again for that kind of action. Remove these any time in **Settings → Permissions**.
   - **Deny**
 - An optional **Auto-approve edits** switch lets file edits in the working folder go through without asking. It stays off when the working folder is your whole user folder or a drive, because edits there could change settings and startup files.
 - **Attach images, PDFs and text files** with the 📎 button, by pasting, or by dropping them on the window:
@@ -32,7 +32,9 @@ This repository holds the downloads and the issue tracker. Polaris's source code
 - **Pick the model** (Default, Opus, Sonnet or Haiku) next to the send button. Switching keeps the current chat.
 - **History**: earlier chats are saved on your PC, encrypted for your Windows account. Open one to read it again and keep going where you left off. You can delete chats one by one or all at once, or switch saving off.
 - Sign in with an **Anthropic API key** or with Claude Code's own sign-in. See [Accounts and Anthropic's terms](#accounts-and-anthropics-terms).
-- A gentle **snowfall** effect, which you can switch off with the ❄ button.
+- **Settings** (the gear at the top right, or **Ctrl+,**) has everything in one place: General, Account, Permissions, Chats & privacy, Updates and About.
+- Works with the **keyboard and screen readers**: every button and link can be reached with Tab, and the text meets the WCAG AA contrast minimum in both the dark and the light theme. Polaris follows your Windows light or dark setting.
+- A gentle **snowfall** effect, which you can switch off in **Settings → General**. It stays still if Windows animations are off.
 
 ## Requirements
 
@@ -48,7 +50,7 @@ This repository holds the downloads and the issue tracker. Polaris's source code
 
 ## Accounts and Anthropic's terms
 
-Under **Account** you choose how Polaris signs in:
+In **Settings → Account** you choose how Polaris signs in:
 
 - **Anthropic API key (recommended).** Works without a Claude subscription: usage is pay as you go, billed to your own [Claude Console](https://console.anthropic.com/) account.
   Anthropic asks third-party apps to use API keys, so this is the choice that clearly follows their guidance.
@@ -88,7 +90,7 @@ choose **Properties**, tick **Unblock**, and extract it again into a folder in y
 Polaris can update itself from this repository's [Releases](../../releases):
 
 - **Automatically:** when it starts, Polaris checks for a new version at most once a day. If there is one, it downloads it in the background, and a banner offers **Restart to update** once it's ready.
-- **Manually:** click the Polaris logo or name at the top left to open **About**, then click **Check for updates**.
+- **Manually:** open **Settings → Updates** (the gear at the top right) and click **Check for updates**.
   You can turn off the startup check there too.
 
 The download is checked against the SHA-256 checksum GitHub publishes for it, then unpacked next to the app. When you click **Restart to update**,
