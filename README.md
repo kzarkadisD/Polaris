@@ -42,18 +42,21 @@ This repository holds the downloads and the issue tracker. Polaris's source code
   Polaris finds Claude Code if it's on your PATH, in its default install location, or installed as the extension for VS Code or Cursor.
 - One way to sign in (see [Accounts and Anthropic's terms](#accounts-and-anthropics-terms)):
   - an **Anthropic API key** (recommended), or
-  - Claude Code's own sign-in
+  - Claude Code's own sign-in, which needs a **paid Claude plan** (Pro, Max, Team or Enterprise)
+
+  **The free Claude plan doesn't include Claude Code, so it can't be used with Polaris.** Without a paid plan, use an API key: it's pay as you go, with no subscription.
 
 ## Accounts and Anthropic's terms
 
 Under **Account** you choose how Polaris signs in:
 
-- **Anthropic API key (recommended).** Usage is billed to your own [Claude Console](https://console.anthropic.com/) account.
+- **Anthropic API key (recommended).** Works without a Claude subscription: usage is pay as you go, billed to your own [Claude Console](https://console.anthropic.com/) account.
   Anthropic asks third-party apps to use API keys, so this is the choice that clearly follows their guidance.
   Polaris encrypts your key with Windows (DPAPI, so only your Windows account can decrypt it) and stores it in `%APPDATA%\Polaris`.
   Claude Code gets the key through a small helper that decrypts it only at the moment it's needed. The key is never written to a file in plain text,
   put on a command line or placed in an environment variable, so the commands Claude runs can't simply read it.
 - **Claude Code's own sign-in.** Polaris uses whatever Claude Code is already signed in with on your PC, for example your Claude plan.
+  This needs a paid plan that includes Claude Code (Pro, Max, Team or Enterprise); the free plan doesn't. Until Claude's first answer, Polaris shows a short note about this on the welcome screen.
   Anthropic's terms allow you to sign in to the unmodified Claude Code program with your own subscription.
   Their guidance for third-party apps, though, is to use API key authentication rather than subscription sign-in.
   If you choose this option, make sure your use fits [Anthropic's terms](https://code.claude.com/docs/en/legal-and-compliance).
