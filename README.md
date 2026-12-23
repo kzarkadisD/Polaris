@@ -16,6 +16,7 @@ This repository holds the downloads and the issue tracker. Polaris's source code
 ## What it does
 
 - Lets you chat with **Claude Code** in its own window. Replies stream in with formatting, code blocks you can copy, lists and tables.
+- **Stop Claude any time.** While Claude works, the send button turns into a stop button (a square with a spinning ring). Click it or press **Esc**. Anything that didn't get to run is labelled "not run" or "stopped".
 - Claude works in a **folder you choose**. You can change it any time from the folder button at the top.
 - **You approve what Claude does.** When Claude wants to run a command, create or edit a file, or open a web page, an approval sheet shows exactly what it will do:
   - **Allow once**
