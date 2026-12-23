@@ -85,11 +85,11 @@ choose **Properties**, tick **Unblock**, and extract it again into a folder in y
 
 Polaris can update itself from this repository's [Releases](../../releases):
 
-- **Automatically:** when it starts, Polaris checks for a new version at most once a day. If there is one, a banner offers **Update now**.
+- **Automatically:** when it starts, Polaris checks for a new version at most once a day. If there is one, it downloads it in the background, and a banner offers **Restart to update** once it's ready.
 - **Manually:** click the Polaris logo or name at the top left to open **About**, then click **Check for updates**.
   You can turn off the startup check there too.
 
-**Update now** downloads the new release zip and checks it against the SHA-256 checksum GitHub publishes for it. Then
+The download is checked against the SHA-256 checksum GitHub publishes for it, then unpacked next to the app. When you click **Restart to update**,
 Polaris closes, swaps in the new version and reopens. The previous version is kept next to it as `Polaris.previous`.
 Your settings in `%APPDATA%\Polaris` aren't touched. The check only contacts GitHub, and nothing about you or your chats is sent.
 If Polaris is in a folder it can't write to, such as `Program Files`, the banner links to the release page instead.
