@@ -70,8 +70,10 @@ In both cases:
 ## Install
 
 1. Download `Polaris-<version>-windows-x64.zip` from the [Releases](../../releases) page.
-2. Unzip it anywhere, for example to `Documents\Polaris`.
+2. Unzip it into `%LOCALAPPDATA%\Programs` (the zip holds a `Polaris` folder, so you get `%LOCALAPPDATA%\Programs\Polaris`). You can paste that path into File Explorer's address bar. It's a folder in your user profile: no administrator rights are needed, and Polaris can update itself there.
 3. Run `Polaris.exe`. To get a desktop shortcut, right-click it and pick *Show more options → Send to → Desktop*.
+
+**Unzipped it somewhere else?** If Polaris finds itself in a place that causes trouble, it offers to move itself with one click. Those places are Program Files, a temporary folder (for example if you opened the zip without extracting it), Downloads, the Desktop, OneDrive, the root of a drive, or a folder it can't write to. **Move Polaris** copies it to `%LOCALAPPDATA%\Programs\Polaris`, restarts it from there, updates your shortcuts and adds it to the Start menu. It then removes only its own files from the old place.
 
 **"Windows protected your PC"?** Polaris isn't code-signed, because certificates cost money, so Windows
 SmartScreen warns about it the first time. Click **More info → Run anyway**.
