@@ -138,6 +138,15 @@ Your settings, "forever" rules and encrypted API key (if you add one) are stored
 
 Found a security problem? Please [open an issue](../../issues), leaving out exploit details if it's serious, and it will be looked at quickly.
 
+## Roadmap
+
+Planned, in no particular order. Plans can change, and there are no dates.
+
+- **Your language.** Polaris in more languages than English, following your Windows display language, with a choice in Settings.
+- **An installer.** An optional Setup.exe that adds Polaris to the Start menu and to Windows' list of installed apps, so you can uninstall it from Settings → Apps. The zip will stay available.
+
+Ideas and requests are welcome in [Issues](../../issues).
+
 ## Disclaimer
 
 - **A fun, hobby project.** Polaris is a personal project shared for free, as is. It isn't a product or a service,
