@@ -115,9 +115,9 @@ For safety, "Always" isn't offered for the following. They can only be allowed o
 - Programs that can run any code or other programs, such as `python`, `node`, `npm`, `powershell`, `cmd`, `bash`, `wsl`, `ssh`, `make`, `docker` or `Start-Process`, and scripts
 - Programs that can delete, overwrite or send files, such as `rm`, `del`, `mv`, `Copy-Item` or `curl`
 - `git` commands that can run other programs or lose work, such as `git push`, `git reset`, `git config` or `git -c …`
-- Files outside the working folder
+- Files outside the working folder, including files reached through a link that leads out of it
 - Files that can change settings or make code run later: anything in a dot-folder or dot-file (`.claude`, `.git`, `.vscode`,
-  `.mcp.json`, …), anything under `AppData`, PowerShell profiles, and `CLAUDE.md`
+  `.mcp.json`, …), anything under `AppData`, PowerShell profiles, and `CLAUDE.md`. This also applies when Windows' short names are used for them
 
 If "Always" isn't offered, the approval says why. Rules you saved in an older version that are now too broad, such as every `git` command, stop working, and Polaris asks again.
 
