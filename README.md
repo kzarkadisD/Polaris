@@ -150,6 +150,7 @@ Planned, in no particular order. Plans can change, and there are no dates.
 
 - **Your language.** Polaris in more languages than English, following your Windows display language, with a choice in Settings.
 - **An installer.** An optional Setup.exe that adds Polaris to the Start menu and to Windows' list of installed apps, so you can uninstall it from Settings → Apps. The zip will stay available.
+- **Themes.** A choice of looks in Settings, including a light one and following your Windows setting.
 
 Ideas and requests are welcome in [Issues](../../issues).
 
