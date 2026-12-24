@@ -90,10 +90,10 @@ choose **Properties**, tick **Unblock**, and extract it again into a folder in y
 Polaris can update itself from this repository's [Releases](../../releases):
 
 - **Automatically:** Polaris checks for a new version once a day, also while it's open. If there is one, it downloads it in the background, and a banner offers **Restart to update** once it's ready. If you close Polaris first, the banner comes back at the next start.
-  When Polaris starts, it shows that it's downloading a new version, or that you're on the latest one. These messages fade after a few seconds; an update that's waiting stays in **Settings → Updates**, with a dot on the gear.
+  When Polaris starts, it shows that it's downloading a new version, or that you're on the latest one. These messages fade after a few seconds; an update that's waiting stays in **Settings → Updates**, with a dot on the gear. If an update doesn't work, the reason is there too.
 - **Manually:** open **Settings → Updates** (the gear at the top right) and click **Check for updates**.
   You can also choose there when Polaris checks by itself: **When Polaris starts**, **Once a day** or **Never**.
-- **Clean reinstall:** **Reinstall** in the same place downloads a fresh copy of **This version** or the **Previous version** and replaces all of Polaris's own files. Your settings, API key and chats are kept.
+- **Clean reinstall:** **Reinstall** in the same place downloads a fresh copy of **This version** or the **Previous version** and replaces all of Polaris's own files. Your settings, API key and chats are kept. If you download one but never restart to apply it, the download is removed the next time Polaris starts.
 
 The download is checked against the SHA-256 checksum GitHub publishes for it, then unpacked next to the app. When you click **Restart to update**,
 Polaris closes, swaps in the new version and reopens. The previous version is kept next to it as `Polaris.previous`.
@@ -104,7 +104,7 @@ If Polaris is in a folder it can't write to, such as `Program Files`, the banner
 
 | Claude wants to… | "Always" covers… |
 |---|---|
-| Run a command | Commands starting with the same program, e.g. every `ffmpeg …` |
+| Run a command | Commands starting with the same program, e.g. every `ffmpeg …`. For `git`, only the same git command, e.g. every `git status …` |
 | Create or edit a file | Files inside the current working folder |
 | Open a web page | That website |
 | Anything else | That tool |
@@ -112,10 +112,14 @@ If Polaris is in a folder it can't write to, such as `Program Files`, the banner
 For safety, "Always" isn't offered for the following. They can only be allowed once:
 
 - Commands that chain or nest other commands: `a; b`, `a | b`, `a > file`, `$(…)`, and PowerShell `(…)` or `{…}`
-- Programs that can run any code you hand them, such as `python`, `node`, `powershell`, `cmd`, `bash`, `wsl` or `Start-Process`
+- Programs that can run any code or other programs, such as `python`, `node`, `npm`, `powershell`, `cmd`, `bash`, `wsl`, `ssh`, `make`, `docker` or `Start-Process`, and scripts
+- Programs that can delete, overwrite or send files, such as `rm`, `del`, `mv`, `Copy-Item` or `curl`
+- `git` commands that can run other programs or lose work, such as `git push`, `git reset`, `git config` or `git -c …`
 - Files outside the working folder
 - Files that can change settings or make code run later: anything in a dot-folder or dot-file (`.claude`, `.git`, `.vscode`,
   `.mcp.json`, …), anything under `AppData`, PowerShell profiles, and `CLAUDE.md`
+
+If "Always" isn't offered, the approval says why. Rules you saved in an older version that are now too broad, such as every `git` command, stop working, and Polaris asks again.
 
 Your settings, "forever" rules and encrypted API key (if you add one) are stored in `%APPDATA%\Polaris`.
 
