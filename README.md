@@ -10,7 +10,7 @@
 > only to say what Polaris works with. Please don't contact Anthropic support about Polaris. Open an
 > [issue](../../issues) here instead. See the [Disclaimer](#disclaimer).
 
-**Download:** get the latest `Polaris-<version>-windows-x64.zip` from [Releases](../../releases/latest).
+**Download:** get the latest `Polaris-<version>-setup.exe` from [Releases](../../releases/latest), or the zip if you'd rather not use an installer. See [Install](#install).
 This repository holds the downloads and the issue tracker. Polaris's source code is kept private.
 
 ## What it does
@@ -23,11 +23,13 @@ This repository holds the downloads and the issue tracker. Polaris's source code
   - **Always (this chat)**: allowed until you start a new chat
   - **Always (forever)**: never asks again for that kind of action. Remove these any time in **Settings → Permissions**.
   - **Deny**
-- An optional **Auto-approve edits** switch lets file edits in the working folder go through without asking. It stays off when the working folder is your whole user folder or a drive, because edits there could change settings and startup files.
-- **Attach images, PDFs and text files** with the 📎 button, by pasting, or by dropping them on the window:
-  - Images: PNG, JPEG, GIF or WebP, up to 5 MB each
+- An optional **Auto-approve edits** switch lets Claude create and edit files in the working folder without asking. Everything else still asks as usual: commands, including ones that move or delete files, web pages, files outside the folder, and [sensitive files](#how-always-allow-decides-what-counts-as-the-same-thing) such as anything in `.git`. It stays off when the working folder is your whole user folder or a drive, because edits there could change settings and startup files.
+- **Attach images, PDFs, Office documents and text files** with the 📎 button, by pasting, or by dropping them on the window:
+  - Images: PNG, JPEG, GIF or WebP, up to 5 MB each. BMP, AVIF and ICO images are converted for you, up to 50 MB each
   - PDFs: up to 10 MB
-  - Text and code files: UTF-8, up to 256 KB
+  - Word, Excel and PowerPoint (`.docx`, `.xlsx`, `.pptx`) and OpenDocument (`.odt`, `.ods`, `.odp`): up to 10 MB, with up to 256 KB of text. Claude gets only the text, including comments, notes and hidden sheets, not pictures, charts or formatting. If those matter, save the document as a PDF and attach that
+  - Text and code files: up to 256 KB
+  - Not supported: older Office files (`.doc`, `.xls`, `.ppt`) and password-protected ones, which you can save as a newer format without a password; also programs, archives, audio, video, and HEIC or TIFF images
   - Up to 10 files and 20 MB per message
 - **Pick the model** (Opus, Sonnet or Haiku, shown with their versions) next to the send button. Switching keeps the current chat, and each saved chat remembers its model. **Settings → General → Default model** sets what new chats start with.
 - **History**: earlier chats are saved on your PC, encrypted for your Windows account. Open one to read it again and keep going where you left off. You can delete chats one by one or all at once, or switch saving off.
@@ -71,11 +73,26 @@ In both cases:
 
 ## Install
 
-1. Download `Polaris-<version>-windows-x64.zip` from the [Releases](../../releases) page.
+### With Setup (recommended)
+
+1. Download `Polaris-<version>-setup.exe` from the [Releases](../../releases/latest) page and open it. Windows may warn you first: see ["Windows protected your PC"](#if-something-gets-in-the-way) below.
+2. Read the short page about what Polaris is and what it needs, then choose a folder. The suggested one, `%LOCALAPPDATA%\Programs\Polaris`, is right for most people.
+   Setup doesn't need administrator rights. It refuses folders where Polaris couldn't update itself, such as Program Files or a network drive, and warns about the Desktop, Downloads, OneDrive and temporary folders.
+3. Tick **Add a desktop shortcut** if you want one, and click **Install**. Polaris is added to the Start menu.
+
+**Already using the zip version?** Close Polaris first. If it's in `%LOCALAPPDATA%\Programs\Polaris`, Setup replaces it there. If it's somewhere else, choose that folder in Setup, or delete the old folder afterwards. Your settings, API key and chats are kept either way.
+
+**To uninstall,** go to Windows **Settings → Apps → Installed apps**, find Polaris and choose **Uninstall**. It removes only Polaris's own files, and asks whether to delete your settings, saved API key and chats too. If you say no, they're kept. Claude Code is never touched.
+
+### With the zip
+
+1. Download `Polaris-<version>-windows-x64.zip` from the [Releases](../../releases/latest) page.
 2. Unzip it into `%LOCALAPPDATA%\Programs` (the zip holds a `Polaris` folder, so you get `%LOCALAPPDATA%\Programs\Polaris`). You can paste that path into File Explorer's address bar. It's a folder in your user profile: no administrator rights are needed, and Polaris can update itself there.
 3. Run `Polaris.exe`. To get a desktop shortcut, right-click it and pick *Show more options → Send to → Desktop*.
 
 **Unzipped it somewhere else?** If Polaris finds itself in a place that causes trouble, it offers to move itself with one click. Those places are Program Files, a temporary folder (for example if you opened the zip without extracting it), Downloads, the Desktop, OneDrive, the root of a drive, or a folder it can't write to. **Move Polaris** copies it to `%LOCALAPPDATA%\Programs\Polaris`, restarts it from there, updates your shortcuts and adds it to the Start menu. It then removes only its own files from the old place.
+
+### If something gets in the way
 
 **"Windows protected your PC"?** Polaris isn't code-signed, because certificates cost money, so Windows
 SmartScreen warns about it the first time. Click **More info → Run anyway**.
@@ -126,12 +143,13 @@ Your settings, "forever" rules and encrypted API key (if you add one) are stored
 
 ## Security
 
-- **Everything asks first.** Claude can't run commands, change files or open web pages without your approval, unless you created an "Always" rule or turned on **Auto-approve edits**.
+- **Everything asks first.** Claude can't change files, open web pages or run commands that change something without your approval, unless you created an "Always" rule. **Auto-approve edits** lets only file edits in the working folder through, never commands. Claude Code runs some actions that only read, such as opening a file in the working folder, without asking.
   Claude can be misled by things it reads (web pages, files), so read each request and use "Always (forever)" sparingly.
 - **Approval sheets are hard to approve by accident.** For the first moment after a sheet appears, approve clicks are ignored, and Enter only counts after a full second.
   So a keypress meant for the message box can't approve anything. Invisible or text-reversing characters in a request are shown as `⟦U+…⟧`, and long content says how much is hidden.
 - **Claude's replies can't run code in the window.** Everything is escaped before it's shown, and links only open `http`/`https` addresses in your normal browser.
-- **Attachments are checked by their contents, not their names.** Polaris only accepts real images, PDFs and UTF-8 text; anything else (programs, archives and other binary files) is refused. SVG and HTML files count as text, so Claude reads them but the window never displays them.
+- **Attachments are checked by their contents, not their names.** Polaris only accepts real images, PDFs, Office and OpenDocument files, and text; anything else (programs, archives and other binary files) is refused. SVG and HTML files count as text, so Claude reads them but the window never displays them.
+  - Office documents are never opened in Office. Polaris takes out their text itself, within fixed size limits, and ignores macros, links and embedded files.
   - The page reads the files you pick, paste or drop. Polaris never opens a file path the page sends it.
   - File names are shown as plain text, with hidden characters made visible.
   - Dropping something on the window can never open it in the window.
@@ -141,7 +159,7 @@ Your settings, "forever" rules and encrypted API key (if you add one) are stored
   - Deleting a chat removes Polaris's copy. Claude Code also keeps its own conversation files (in `%USERPROFILE%\.claude`), which Polaris doesn't manage.
 - **The model choice is limited to a fixed list** (Opus, Sonnet, Haiku). Nothing else reaches Claude Code's command line.
 - **Updates** come only from this repository's releases over HTTPS. Each download is checked against GitHub's SHA-256 checksum, and unsafe zip contents are refused.
-- **Builds use pinned dependency versions,** and each release lists the zip's SHA-256 checksum.
+- **Builds use pinned dependency versions,** and each release lists the SHA-256 checksums of its files.
 
 Found a security problem? Please [open an issue](../../issues), leaving out exploit details if it's serious, and it will be looked at quickly.
 
@@ -150,7 +168,6 @@ Found a security problem? Please [open an issue](../../issues), leaving out expl
 Planned, in no particular order. Plans can change, and there are no dates.
 
 - **Your language.** Polaris in more languages than English, following your Windows display language, with a choice in Settings.
-- **An installer.** An optional Setup.exe that adds Polaris to the Start menu and to Windows' list of installed apps, so you can uninstall it from Settings → Apps. The zip will stay available.
 - **Themes.** A choice of looks in Settings, including a light one and following your Windows setting.
 
 Ideas and requests are welcome in [Issues](../../issues).
