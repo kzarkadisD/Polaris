@@ -18,7 +18,7 @@ This repository holds the downloads and the issue tracker. Polaris's source code
 - Lets you chat with **Claude Code** in its own window. Replies stream in with formatting, code blocks you can copy, lists and tables.
 - **Stop Claude any time.** While Claude works, the send button turns into a stop button (a square with a spinning ring). Click it or press **Esc**. Anything that didn't get to run is labelled "not run" or "stopped".
 - Claude works in a **folder you choose**. You can change it any time from the folder button at the top.
-- **You approve what Claude does.** When Claude wants to run a command, create or edit a file, or open a web page, an approval sheet shows exactly what it will do:
+- **You approve what Claude does.** When Claude wants to run a command, create or edit a file, or open a web page, an approval sheet shows exactly what it will do. If a path goes through a link or a Windows short name, it also shows where the file really is. You can choose:
   - **Allow once**
   - **Always (this chat)**: allowed until you start a new chat
   - **Always (forever)**: never asks again for that kind of action. Remove these any time in **Settings → Permissions**.
@@ -29,11 +29,11 @@ This repository holds the downloads and the issue tracker. Polaris's source code
   - PDFs: up to 10 MB
   - Text and code files: UTF-8, up to 256 KB
   - Up to 10 files and 20 MB per message
-- **Pick the model** (Default, Opus, Sonnet or Haiku) next to the send button. Switching keeps the current chat.
+- **Pick the model** (Opus, Sonnet or Haiku, shown with their versions) next to the send button. Switching keeps the current chat, and each saved chat remembers its model. **Settings → General → Default model** sets what new chats start with.
 - **History**: earlier chats are saved on your PC, encrypted for your Windows account. Open one to read it again and keep going where you left off. You can delete chats one by one or all at once, or switch saving off.
 - Sign in with an **Anthropic API key** or with Claude Code's own sign-in. See [Accounts and Anthropic's terms](#accounts-and-anthropics-terms).
-- **Settings** (the gear at the top right, or **Ctrl+,**) has everything in one place: General, Account, Permissions, Chats & privacy, Updates and About.
-- Works with the **keyboard and screen readers**: every button and link can be reached with Tab, and the text meets the WCAG AA contrast minimum in both the dark and the light theme. Polaris follows your Windows light or dark setting.
+- **Settings** (the gear at the top right, or **Ctrl+,**) has everything in one place: General, Themes, Account, Permissions, Chats & privacy, Updates and About.
+- Works with the **keyboard and screen readers**: every button and link can be reached with Tab, and the text meets the WCAG AA contrast minimum. Polaris always uses its dark blue look for now; choosing a theme is on the [roadmap](#roadmap).
 - A gentle **snowfall** effect, which you can switch off in **Settings → General**. It stays still if Windows animations are off.
 
 ## Requirements
@@ -116,10 +116,11 @@ For safety, "Always" isn't offered for the following. They can only be allowed o
 - Programs that can delete, overwrite or send files, such as `rm`, `del`, `mv`, `Copy-Item` or `curl`
 - `git` commands that can run other programs or lose work, such as `git push`, `git reset`, `git config` or `git -c …`
 - Files outside the working folder, including files reached through a link that leads out of it
+- Any file edits when the working folder is your whole user folder, a folder above it or a drive. Pick a project folder to use "Always" there
 - Files that can change settings or make code run later: anything in a dot-folder or dot-file (`.claude`, `.git`, `.vscode`,
   `.mcp.json`, …), anything under `AppData`, PowerShell profiles, and `CLAUDE.md`. This also applies when Windows' short names are used for them
 
-If "Always" isn't offered, the approval says why. Rules you saved in an older version that are now too broad, such as every `git` command, stop working, and Polaris asks again.
+If "Always" isn't offered, the approval says why. Rules you saved in an older version that are now too broad, such as every `git` command or file edits in your whole user folder, stop working, and Polaris asks again.
 
 Your settings, "forever" rules and encrypted API key (if you add one) are stored in `%APPDATA%\Polaris`.
 
@@ -138,7 +139,7 @@ Your settings, "forever" rules and encrypted API key (if you add one) are stored
 - **Chat history stays on your PC.** It's saved in `%APPDATA%\Polaris\history`, encrypted with Windows DPAPI so only your Windows account can read it.
   - Attachments aren't stored there, only their names.
   - Deleting a chat removes Polaris's copy. Claude Code also keeps its own conversation files (in `%USERPROFILE%\.claude`), which Polaris doesn't manage.
-- **The model choice is limited to a fixed list** (Default, Opus, Sonnet, Haiku). Nothing else reaches Claude Code's command line.
+- **The model choice is limited to a fixed list** (Opus, Sonnet, Haiku). Nothing else reaches Claude Code's command line.
 - **Updates** come only from this repository's releases over HTTPS. Each download is checked against GitHub's SHA-256 checksum, and unsafe zip contents are refused.
 - **Builds use pinned dependency versions,** and each release lists the zip's SHA-256 checksum.
 
